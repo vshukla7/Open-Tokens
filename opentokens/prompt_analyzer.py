@@ -13,11 +13,11 @@ from opentokens.providers_config import (
 )
 
 REASONING_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
-    ("remotion-scene", re.compile(r"\b(remotion|absolutefill|sequence|usecurrentframe|spring|interpolate|composition)\b", re.I)),
     ("code-fences", re.compile(r"```[\s\S]*```")),
-    ("code-logic", re.compile(r"\b(typescript|javascript|jsx|tsx|python|refactor|algorithm|architecture|debug|async|await|interface|function|class)\b", re.I)),
-    ("deep-reasoning", re.compile(r"\b(analyze|compare|step[- ]by[- ]step|trade[- ]?off|design pattern|multi[- ]step|optimize|prove)\b", re.I)),
-    ("math-logic", re.compile(r"\b(equation|calculus|complexity|big[- ]?o|recursion|dynamic programming)\b", re.I)),
+    ("code-logic", re.compile(r"\b(typescript|javascript|jsx|tsx|python|rust|go|java|c\+\+|sql|refactor|algorithm|architecture|debug|async|await|interface|function|class)\b", re.I)),
+    ("deep-reasoning", re.compile(r"\b(analyze|compare|contrast|evaluate|explain why|step[- ]by[- ]step|trade[- ]?off|design pattern|multi[- ]step|optimize|prove|derive)\b", re.I)),
+    ("math-logic", re.compile(r"\b(equation|calculus|complexity|big[- ]?o|recursion|dynamic programming|probability|theorem|matrix)\b", re.I)),
+    ("multi-part-query", re.compile(r"(?:\n\s*(?:\d+\.|[-*])\s+.+){2,}", re.M)),
 ]
 
 JSON_PATTERN = re.compile(r"\b(json|schema|structured output|strict json|valid json|return an object)\b", re.I)
